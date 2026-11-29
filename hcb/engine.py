@@ -270,6 +270,17 @@ def positioning_problems(C: dict, T: dict, rule: dict) -> list[str]:
                 if not re.fullmatch(r"(?:19|20)\d\d", n)]
         if len(nums) > 1:
             errs.append(f"Summary: como maximo una cifra (tiene {len(nums)}: {', '.join(nums[:4])}); los resultados van en las vinetas")
+    if rule.get("summary_names_employer"):
+        # Writer rule 13 (AP-d34110f2cb69f30f884c9a4c, restored 2026-11-29): the Summary names the employer the work is
+        # for; when an agency recruits (targets.yaml `agency`), the client must be named, the agency is optional.
+        emp = str(T.get("employer") or "").strip()
+        summ = str(C.get("professional_summary", "")).replace("**", "").replace("\u2019", "'").lower()
+        if not emp:
+            errs.append("targets.yaml: falta `employer` (empresa para la que es el trabajo; `agency` si recluta una "
+                        "agencia; `employer: undisclosed` si el aviso no lo dice), Writer regla 13")
+        elif emp.lower() != "undisclosed" and emp.replace("\u2019", "'").lower() not in summ:
+            who = f"al cliente '{emp}' (la agencia {T['agency']} es opcional)" if T.get("agency") else f"a '{emp}'"
+            errs.append(f"Summary: nombra con naturalidad {who} y conecta el aporte con este rol (method.md §4)")
     if rule.get("never_ai_developer"):
         head = [str(C.get("identity_line", "")), str(C.get("professional_summary", ""))]
         for t in head:

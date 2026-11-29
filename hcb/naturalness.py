@@ -47,7 +47,9 @@ LEARNER = re.compile(r"(?i)\b(?:ready|keen|eager|happy|willing)\s+to\s+learn\b|\
                      r"\bdevelop(?:ing)?\s+(?:that|my|this)\s+(?:direction|career|specialisation|specialization)\b|"
                      r"\bopportunity\s+to\s+(?:learn|grow|develop\s+my)\b|\bgain(?:ing)?\s+(?:local|australian)\s+experience\b")
 RESTATE = re.compile(r"(?i)^\s*(?:the|this)\s+(?:role|position|assignment|job)\s+(?:needs|requires|calls\s+for|demands|is\s+about)\b")
-LETTER_MAX_WORDS = 320
+# 2026-11-29 (correction of bfcf8cb): no fixed word target; one legible page is the hard limit (fit.py). Over this
+# soft line the letter only warns, so the Writer checks that every paragraph adds evidence or a link to the role.
+LETTER_SOFT_MAX_WORDS = 380
 # the user, 2026-11-27: "Avoiding A$10,000" reads unprofessional; money kept is "saved", never "avoided".
 AVOIDED_MONEY = re.compile(r"\bavoid(?:ed|ing|s)?\b[^.]{0,60}?(?:(?:a\$|aud|\$)\s?\d|\d[\d.,]*\s?(?:aud|dollars))", re.I)
 STACKED_OPENERS = ("additionally", "furthermore", "moreover", "in addition", "notably", "importantly")
@@ -118,8 +120,9 @@ def analyse(C: dict) -> dict:
                 counts["dense_tion_paragraphs"] += 1
                 warns.append(f"{doc}: more than {TION_MAX} '-tion' nouns in one paragraph: {text[:70]}")
     letter_words = sum(len(t.split()) for t in T["letter"])
-    if letter_words > LETTER_MAX_WORDS:
-        warns.append(f"letter: {letter_words} words; aim for about 250-300 (thesis + three arguments + close, method.md §5)")
+    if letter_words > LETTER_SOFT_MAX_WORDS:
+        warns.append(f"letter: {letter_words} words (over ~{LETTER_SOFT_MAX_WORDS}): check that every paragraph adds "
+                     f"evidence or a link to the role; one page is the hard limit (method.md §5)")
     for text in T["cv"] + T["letter"] + T["statement"]:
         for s in _sentences(text):
             if s.lower().count("approximately") > 1:

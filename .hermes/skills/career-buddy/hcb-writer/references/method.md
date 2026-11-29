@@ -151,7 +151,13 @@ experience continued, EDUCATION, CERTIFICATION (page 2). REFEREES only if the ad
   solutions, supporting implementation through testing, reporting and staff training"); (3) AI-enabled automation per
   `ai_emphasis` (none at `low`); (4) the credential when engineering matters ("Engineers Australia skills assessment
   completed"). At most ONE number, only the strongest proof for this role (`hcb style` fails more); results live in
-  the bullets. Employer name optional (the letter names it). No learning-target sentence.
+  the bullets. No learning-target sentence.
+  **Employer (2026-11-29, Writer rule 13 restored):** after the breadth-first sentence, one sentence names the
+  employer the work is for, in natural wording, and connects his evidenced contribution to THIS role. With an agency,
+  name the client and, if it reads well, the agency, never implying he works for either: "Brings ... to Chandler
+  Macleod's Business Analyst Specialist assignment at Rio Tinto Bell Bay." Facts about the company only from the ad
+  or `research.json`; no generic praise. `targets.yaml` `employer` / `agency` (`hcb style` fails a Summary that
+  does not name `employer`; `employer: undisclosed` when the ad hides it, and flag it to the PM).
 - Skills: every term must have a backing bullet in Experience; never repeat evidence sentences there;
   never learning targets.
 - Experience: ONE heading. Blocks: Chile (`origin`) first, then Australia, then other international in
@@ -168,14 +174,20 @@ experience continued, EDUCATION, CERTIFICATION (page 2). REFEREES only if the ad
 
 ## 5. Cover letter (proves fit; the CV proves capability). Rewritten 2026-11-28 from recruiter feedback
 **Write as the specialist the employer is hiring, never as someone looking for a chance to learn** (the user,
-2026-11-28, AP-3fde3dcb5320a81867abb7b1). One page, about **250-300 words**, first sentence short, no sentence over
-~30 words. Structure:
+2026-11-28, AP-3fde3dcb5320a81867abb7b1). **Built from the ad (2026-11-29, corrects the fixed 250-300 words / three
+arguments):** list the ad's key requirements and keywords first, then pick verified evidence for each and write as
+many arguments as they need. Hard limit: ONE legible page (fit.py fails more; fonts and margins are fixed, never
+squeezed), unless the ad asks otherwise. Length is never a goal: each paragraph must add evidence or a clear link to
+the role, or it goes; around 280-380 words is usual, and over ~380 `hcb naturalness` warns so you re-check every
+paragraph. First sentence short, no sentence over ~30 words. Structure:
 1. **Thesis** (2 sentences): what he is, in the role's terms, and the specific value he brings to THIS role.
-2. **Three arguments**, one paragraph each, chosen from the ad's most important needs (not every criterion): each
-   opens with a claim in the ad's words, then one or two pieces of evidence with magnitudes. Example set for an
-   analyst role: identifying and improving processes; connecting operational needs with technical solutions;
-   implementing systems and supporting people on site. The AI line (Hermes, per `ai_emphasis`) is ONE sentence
-   inside the argument it supports, never its own paragraph. Academic projects only when an argument needs them.
+2. **Two to four arguments**, one paragraph each, taken from the ad's most important needs (not every criterion):
+   each opens with a claim in the ad's words, then the evidence that proves it, with its context (where, what was
+   wrong, what he did) and magnitudes. Keep the useful context and examples; cut only what proves nothing for this
+   ad. Example set for an analyst role: identifying and improving processes; connecting operational needs with
+   technical solutions; implementing systems and supporting people on site; reporting people can act on. The AI line
+   (Hermes, per `ai_emphasis`) is ONE sentence inside the argument it supports, never its own paragraph. Academic
+   projects only when an argument needs them. Keywords appear where the evidence is, never repeated to score.
 3. **Close** (2 sentences): the contribution he would make to the employer's operation ("I would welcome the
    opportunity to support practical improvements across <site>'s operational processes, systems and reporting."),
    location as "Based in Tasmania" (never the town), brief thanks.

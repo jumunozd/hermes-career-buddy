@@ -96,11 +96,18 @@ y los parrafos que repiten el aviso ("The role needs...").
 
 ## Estructura 2026-11-28 (reemplaza las capas anteriores donde difieran)
 
-Tesis (2 frases) + TRES argumentos tomados de lo mas importante del aviso (cada uno:
-afirmacion con palabras del aviso + una o dos pruebas con magnitud) + cierre que
-ofrece aporte al empleador ("Based in Tasmania", nunca el pueblo). Unas 250-300
-palabras. Sin parrafo de "entendimiento del rol". Hermes es una frase dentro del
-argumento que apoya.
+Tesis (2 frases) + DOS a CUATRO argumentos tomados de los requisitos clave del aviso
+(cada uno: afirmacion con palabras del aviso + la evidencia verificada que la prueba,
+con su contexto y magnitud) + cierre que ofrece aporte al empleador ("Based in
+Tasmania", nunca el pueblo). Sin parrafo de "entendimiento del rol". Hermes es una
+frase dentro del argumento que apoya.
+
+Corregido 2026-11-29: no hay numero fijo de palabras ni de argumentos. Se parte de los
+requisitos y palabras clave del aviso y se escriben los argumentos que hagan falta.
+Limite duro: UNA pagina legible (fit.py falla si se pasa; letra y margenes fijos),
+salvo que el aviso pida otra cosa. La extension nunca es un objetivo: cada parrafo
+aporta evidencia o una conexion clara con el puesto. Sobre ~380 palabras
+`hcb naturalness` avisa (no falla) para revisar cada parrafo.
 
 ## Orden de la evidencia en la carta
 

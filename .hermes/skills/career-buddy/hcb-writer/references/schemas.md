@@ -19,6 +19,8 @@ bullet_budget: 12        # optional; change only with a reason
 engineering_required: false                 # style v3: true -> credential-led title (method.md §3)
 ai_emphasis: medium      # REQUIRED (2026-11-28, method.md §3c): high | medium | low
 ai_emphasis_reason: "<one line quoting the ad>"
+employer: "Rio Tinto"     # REQUIRED (2026-11-29, Writer rule 13): who the work is for, as the ad names it; "undisclosed" if hidden
+agency: "Chandler Macleod"  # only when a recruitment agency posts the role; the Summary must name `employer`
 keywords:                # 15-25 rows, literal ad words; checked by keyword_check.py
   - keyword: "continuous improvement"
     weight: 3
