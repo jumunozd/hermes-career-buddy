@@ -1,7 +1,7 @@
 ---
 name: hcb-recruiter
 description: Career Buddy Recruiter: hiring review and interview prep
-version: 1.7.0
+version: 1.8.0
 metadata:
   hermes:
     tags: [career, review, interview]
@@ -62,7 +62,8 @@ or `interview_docs` (Flow B, after a confirmed interview).
    learning opportunity ("ready to learn", "build experience") or restates what the role needs `fails` Q3: ask for
    the specialist framing and one "practical foundation" sentence instead; never ask the Writer to "declare the
    gaps", 2026-11-28) · Q4 Chile experience explained in the panel's terms · Q5 Australian CV structure (judge the page layout from the brief's `layout`: pages, % used, first and last block,
-   orphan headings; never ask for page images, P-16) ·
+   orphan headings; never ask for page images, P-16; projects that help this role sit before Experience, Skills
+   name capabilities, not AI products, 2026-11-30) ·
    Q6 clear en-AU C1 (blocking only if errors hide essential evidence) · Q7 concrete results when the Engine
    has them · Q8 company alignment (`undeterminable` without company sources) · Q9 no text aimed at
    automated systems (blocking) · Q10 natural and authentic language (the user, 2026-11-26; always rated):

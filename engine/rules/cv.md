@@ -481,13 +481,13 @@ anteriores). Donde chocan, v2 gana para los CV v2.
    (`[{text, proves_with: [ids de evidencia o credencial]}]`) y cada cifra se repite mas abajo con su base;
    `fit.py` falla si una afirmacion o cifra no tiene prueba.
 2. **Seccion PROJECTS** para evidencia sin empleador (`role: null`): `projects: [{name, tag, line, dates,
-   evidence}]`, `projects_heading` (default "Selected Projects"), `projects_position: after_experience` (default, page 2) | `before_experience`. Solo evidencia sin empleador o academica: los logros de empresa van en la experiencia. Respeta el
+   evidence}]`, `projects_heading` (default "Selected Projects"), `projects_position: before_experience` cuando un proyecto apoya un requisito del aviso (el usuario, 2026-11-30; solo los que sirven, el mas relevante primero) | `after_experience` si ninguno sirve (con `projects_position_reason` salvo `ai_emphasis: low`). Cada linea de proyecto maximo 25 palabras, como una vineta. Solo evidencia sin empleador o academica: los logros de empresa van en la experiencia. Respeta el
    `attribution_rule` de cada item (por ejemplo nunca "coded" si el codigo lo escribio una IA).
 3. **Encabezados por tema** opcionales: `experience_headings: {origin: ..., australia: ..., international: ...}`.
    El orden de bloques (origen primero) no cambia. Cada encabezado contiene la palabra EXPERIENCE (ATS).
 4. **Porcentajes derivados**: de un antes/despues verificado, siempre con su base en la misma frase y con
    "approximately". `fit.py` recalcula cuando la base es numerica. Los items con "nunca solo" lo mantienen.
-5. **Skills**: hasta **8 terminos** por linea (solo nombres; herramientas literales en `facts/`).
+5. **Skills**: hasta **8 terminos** por linea, agrupados por capacidad de ingenieria (el usuario, 2026-11-30); metodos y herramientas entre parentesis, literales en `facts/`. Nunca productos de IA (Claude, Claude Code, Hermes Agent): van en Projects o Certifications.
 6. **Credencial profesional** en su propia linea de EDUCATION; pie con nombre, identidad y "Page n of N".
 7. **Registro de industria pesada** (mineria, procesos, plantas): controls, handover, pre-use testing,
    safety-critical, site requirements. Nunca cambia un hecho.

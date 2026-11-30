@@ -238,6 +238,11 @@ def check_scan(C):
         bolds = len(re.findall(r"\*\*(.+?)\*\*", b["text"])) + (1 if b.get("headline") else 0)
         if bolds > BOLD_MAX_PER_BULLET:
             errors.append(f"vineta con {bolds} resaltados, maximo {BOLD_MAX_PER_BULLET}: {b['text'][:60]}")
+    # the user, 2026-11-30: the 25-word cap covers Selected Projects lines too (Hermes included)
+    for p in C.get("projects", []):
+        w = len(str(p.get("line", "")).replace("**", "").split())
+        if w > BULLET_MAX_WORDS:
+            errors.append(f"linea de proyecto de {w} palabras, maximo {BULLET_MAX_WORDS}: {p.get('name', '')[:40]}")
     return errors, warns
 
 

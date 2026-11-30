@@ -87,12 +87,16 @@ analysis. Then:
 The page 2 running header and footer repeat header line 2.
 
 ## 3b. Selected Projects (the user, 2026-11-26)
-- Section heading "Selected Projects" (`projects_heading` default), placed on page 2 by default:
-  `projects_position: after_experience` (the default; `before_experience` only when the role itself is about
-  systems or automation, with the reason in targets.yaml).
+- **Placement (the user, 2026-11-30): projects that help with THIS role go before Experience.** Section heading
+  "Selected Projects" (`projects_heading` default). When at least one project supports a key requirement of the ad,
+  `projects_position: before_experience`: the section sits after Skills, before Professional Experience, with only
+  the projects that help this role, most relevant first. When none does (typically `ai_emphasis: low`), keep
+  `after_experience` with the Hermes floor line and, unless the level is `low`, say why in targets.yaml
+  `projects_position_reason` (`hcb style` fails a relevant-project CV with projects after Experience and no reason).
+  Inside Experience, Chile still comes first; fit.py moves bullets to page 2 as needed.
 - Content, chosen by relevance to the vacancy: Hermes Career Buddy is always there (a real, working project;
   name `project_name_display`, tag `project_tag_display`, rule 14); engineering projects (`project_*` cards: plant design, REP law, solar
-  trees, dLab NOBI) only when relevant (§2 step 4). One entry per project, one line each.
+  trees, dLab NOBI) only when relevant (§2 step 4). One entry per project, one line each, at most 25 words like any bullet (fit.py fails more, 2026-11-30).
 - Business achievements stay in PROFESSIONAL EXPERIENCE under their employer: never move a result from any
   employer role into Selected Projects. fit.py fails a project that cites employer evidence.
 - Positioning: Industrial Engineer empowered by AI, not an AI Developer. Hermes reads as process automation
@@ -100,16 +104,21 @@ The page 2 running header and footer repeat header line 2.
 - **Problem first (the user, 2026-11-28).** Every project line, letter paragraph and STAR case about a project goes:
   operational problem → solution → business value → measurable outcome; technical implementation last, and only
   when the role needs it. Hermes is a case study in Operational Process Improvement through AI: start from its
-  `problem` field, then "Designed and implemented ...", then the metrics exactly as written.
+  `problem` field, then "Designed and implemented ...", then the metrics exactly as written. **In the CV, Hermes uses
+  its approved display fields exactly (the user, 2026-11-30): name "Hermes | AI-Enabled Process Improvement System",
+  tag "Independent Project", line `project_line_display`** ("Redesigned a repetitive administrative workflow with
+  standardised processes, centralised data and human-supervised AI automation, cutting estimated manual time by 74%,
+  over 10 hours per week."). `hcb style` fails any change; bold marks are allowed.
 
 ## 3c. AI emphasis by role (the user, 2026-11-28; `identity.career_direction`)
 Set in targets.yaml `ai_emphasis` and `ai_emphasis_reason` (one line quoting the ad):
-- `high`: the ad asks for automation, digital transformation, systems, data or AI. AI tools group in Skills, the
-  Summary may name AI-enabled process improvement, Hermes may lead Selected Projects.
-- `medium` (default when unsure): improvement, analysis, project or planning roles. AI tools group if the Skills
-  budget allows; at most one Summary clause on automation.
+- `high`: the ad asks for automation, digital transformation, systems, data or AI. AI as a capability term in the
+  digital Skills line ("AI-enabled process automation (human oversight)"), the Summary may name AI-enabled process
+  improvement, Hermes leads Selected Projects.
+- `medium` (default when unsure): improvement, analysis, project or planning roles. One AI capability term in Skills
+  if the budget allows; at most one Summary clause on automation.
 - `low`: site, operations, production or trades-adjacent roles. Only the floor: the Hermes line in Selected Projects
-  and the AI credentials. No AI in the Summary, no AI tools group.
+  and the AI credentials. No AI in the Summary, no AI term anywhere in Skills (`hcb style` fails it).
 The level changes prominence, never facts or the always_include floor.
 
 ## 4a. Style v3 (the user, 2026-11-25, after comparing with his Engineer 2026 CV): overrides 4 where they differ
@@ -129,11 +138,17 @@ The level changes prominence, never facts or the always_include floor.
   capacity and mass balance, project evaluation, BPMN in Bizagi), each cited in the claim map.
 - Certifications: every credential marked `always_include`, names copied literally (checked); add other
   relevant ones while page 2 has room.
-- Skills: AI tools in their own group ("AI tools: Claude | Claude Code | Hermes Agent"), not merged with
-  another label.
+- Skills (the user, 2026-11-30, replaces the "AI tools" group): lines named by engineering capability, worded from
+  the ad (model: "Process & Operational Improvement: Business process analysis | Process mapping (BPMN, UML) |
+  Process standardisation | Continuous improvement"; "Project & Systems Management: Project management | Systems
+  integration | Stakeholder communication | Staff training"; "Data & Digital Capabilities: Data analysis | Excel |
+  Power BI | AI-enabled process automation (human oversight)"). Methods and business tools go in brackets after the
+  capability they support, literal in facts. Never AI products (Claude, Claude Code, Hermes Agent, ChatGPT, Codex):
+  they are tools, not competencies; they show in Selected Projects and Certifications (`hcb style` fails them).
 
 ## 4. CV structure and budgets (the 7-second rule; 11 bullets is the reference CV)
-Order (fixed): header, contact band, PROFESSIONAL SUMMARY, SKILLS, PROFESSIONAL EXPERIENCE (page 1);
+Order (fixed): header, contact band, PROFESSIONAL SUMMARY, SKILLS, [SELECTED PROJECTS when they help this role,
+§3b], PROFESSIONAL EXPERIENCE (page 1);
 experience continued, EDUCATION, CERTIFICATION (page 2). REFEREES only if the ad/portal asks.
 | Element | Budget | Enforced by |
 |---|---|---|
@@ -158,7 +173,7 @@ experience continued, EDUCATION, CERTIFICATION (page 2). REFEREES only if the ad
   Macleod's Business Analyst Specialist assignment at Rio Tinto Bell Bay." Facts about the company only from the ad
   or `research.json`; no generic praise. `targets.yaml` `employer` / `agency` (`hcb style` fails a Summary that
   does not name `employer`; `employer: undisclosed` when the ad hides it, and flag it to the PM).
-- Skills: every term must have a backing bullet in Experience; never repeat evidence sentences there;
+- Skills: every term must have a backing bullet in Experience or Selected Projects; never repeat evidence sentences there;
   never learning targets.
 - Experience: ONE heading. Blocks: Chile (`origin`) first, then Australia, then other international in
   one compact line. Inside a block: most relevant first, ties reverse-chronological. Country on each role

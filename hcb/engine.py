@@ -232,6 +232,30 @@ SELF_AS_DEV = re.compile(r"(?i)\b(AI|A\.I\.|ML|machine learning|software|prompt|
 SELF_REF = re.compile(r"(?i)\b(i am|i'm|as an?|work(?:ing)? as an?|an? (?:experienced|skilled|qualified))\s+(?:\w+\s+){0,2}$")
 
 
+AI_PRODUCTS = re.compile(r"(?i)\b(Claude(?:\s+Code)?|Hermes(?:\s+Agent)?|ChatGPT|Codex|OpenAI|Anthropic|Copilot|Gemini|"
+                         r"GPT-?\d*|Cursor|n8n)\b")
+
+
+def _project_display_problems(C: dict) -> list[str]:
+    """A project citing a unit with approved display fields (project_name_display / project_tag_display /
+    project_line_display in evidence.yaml) copies them exactly (bold marks aside)."""
+    from .util import load_yaml
+    try:
+        ev = {e["id"]: e for e in (load_yaml(facts_root() / "facts" / "evidence.yaml") or {}).get("evidence", [])}
+    except Exception:  # noqa: BLE001
+        return []
+    errs = []
+    for p in C.get("projects") or []:
+        for i in p.get("evidence") or []:
+            e = ev.get(i) or {}
+            for field, key in (("name", "project_name_display"), ("tag", "project_tag_display"),
+                               ("line", "project_line_display")):
+                want = e.get(key)
+                if want and str(p.get(field, "")).replace("**", "").strip() != str(want).strip():
+                    errs.append(f"Project '{p.get('name')}': `{field}` debe ser exactamente {i}.{key}: '{want}'")
+    return errs
+
+
 def positioning_problems(C: dict, T: dict, rule: dict) -> list[str]:
     """identity.career_direction (the user, 2026-11-28): AI's weight follows the role (targets.yaml ai_emphasis) and the
     candidate is never presented as an AI Engineer / AI Developer / software developer."""
@@ -245,8 +269,10 @@ def positioning_problems(C: dict, T: dict, rule: dict) -> list[str]:
             if AI_TERMS.search(summ):
                 errs.append(f"ai_emphasis low: el Summary no menciona IA ('{AI_TERMS.search(summ).group(0)}')")
             for g in C.get("skills") or []:
-                if AI_TERMS.search(str(g.get("label", ""))):
-                    errs.append(f"ai_emphasis low: sin grupo de herramientas de IA en Skills ('{g.get('label')}')")
+                line = f"{g.get('label', '')} {g.get('terms', '')}"
+                if AI_TERMS.search(line):     # 2026-11-30: label AND terms
+                    errs.append(f"ai_emphasis low: ningun termino de IA en Skills ('{AI_TERMS.search(line).group(0)}' "
+                                f"en '{g.get('label')}')")
     if rule.get("summary_breadth_first"):
         # 2026-11-28 recruiter feedback: Summary sentence 1 shows breadth, never one employer or country;
         # at most one number in the Summary (results live in the bullets)
@@ -281,6 +307,22 @@ def positioning_problems(C: dict, T: dict, rule: dict) -> list[str]:
         elif emp.lower() != "undisclosed" and emp.replace("\u2019", "'").lower() not in summ:
             who = f"al cliente '{emp}' (la agencia {T['agency']} es opcional)" if T.get("agency") else f"a '{emp}'"
             errs.append(f"Summary: nombra con naturalidad {who} y conecta el aporte con este rol (method.md §4)")
+    if rule.get("skills_no_products"):
+        # the user, 2026-11-30: Skills name engineering capabilities; AI products are tools, not competencies
+        for g in C.get("skills") or []:
+            m = AI_PRODUCTS.search(f"{g.get('label', '')} {g.get('terms', '')}")
+            if m:
+                errs.append(f"Skills: '{m.group(0)}' es un producto, no una capacidad; nombra la capacidad (p. ej. "
+                            f"'AI-enabled process automation'); los productos van en Projects o Certifications (method.md §4)")
+    if rule.get("projects_first_when_relevant") and C.get("projects"):
+        # the user, 2026-11-30: projects that help with this role go before Experience
+        if (C.get("projects_position") or "after_experience") != "before_experience" \
+                and T.get("ai_emphasis") != "low" and not T.get("projects_position_reason"):
+            errs.append("Selected Projects: si un proyecto apoya un requisito del aviso va antes de Experience "
+                        "(`projects_position: before_experience`); si ninguno sirve, explicalo en targets.yaml "
+                        "`projects_position_reason` (method.md §3b)")
+    if rule.get("project_lines_from_facts") and C.get("projects"):
+        errs += _project_display_problems(C)
     if rule.get("never_ai_developer"):
         head = [str(C.get("identity_line", "")), str(C.get("professional_summary", ""))]
         for t in head:

@@ -1,7 +1,7 @@
 ---
 name: hcb-writer
 description: Career Buddy Writer: tailored CV and cover letter
-version: 1.16.0
+version: 1.17.0
 metadata:
   hermes:
     tags: [career, cv, cover-letter, writing]
@@ -41,12 +41,13 @@ Never for a user conversation, never to send anything.
 13. (Restored 2026-11-29 after the 2026-11-28 amendment; Summary formula in method.md §4.) In each tailored CV, name the employer the work is for in the Professional Summary, after the breadth-first first sentence, and connect the candidate's evidenced contribution to this particular role. Use the employer name from the ad, natural wording and the existing Summary word budget; do not add generic praise, invented company facts or implied employment. When an agency recruits, name the client (the agency is optional) and keep both distinct (`targets.yaml` `employer` / `agency`; `hcb style` fails a Summary without `employer`). If the employer is undisclosed, set `employer: undisclosed` and flag the missing name rather than inventing it. User-approved instruction: AP-d34110f2cb69f30f884c9a4c. Apply on new drafts and revisions; never overwrite a published version.
 14. **AI skills in every CV (the user, 2026-11-25: "me puede diferenciar del resto").** Units and credentials
     marked `always_include` are IN for every role, operational ones too. For the AI items: (a) a PROJECTS entry
-    (one line, in "Selected Projects" on page 2, method.md §3b) from
-    `hermes_career_buddy_multiagent`, named with its `project_name_display` ("Hermes | Intelligent Process
-    Automation System") and worded from its claim ("Designed and implemented ..."; never "coded",
-    "programmed"; the 74% always as "estimated", with "over 10 hours per week"); (b) the Anthropic AI credentials in CERTIFICATION, name copied literally; (c) where
-    the Skills budget allows, one Skills group with the literal tools (e.g. "AI tools: Claude | Claude Code |
-    Hermes Agent"). Keep it to these lines: it supports the role, it does not take it over. `bin/hcb engine run`
+    (one line of at most 25 words, in "Selected Projects", before Experience when projects help the role,
+    method.md §3b) from `hermes_career_buddy_multiagent`, with its `project_name_display`, `project_tag_display`
+    and `project_line_display` copied exactly ("Hermes | AI-Enabled Process Improvement System | Independent
+    Project"; the user, 2026-11-30; `hcb style` fails any change; never "coded", "programmed"); (b) the Anthropic AI
+    credentials in CERTIFICATION, name copied literally; (c) at medium/high, where the Skills budget allows, AI as a
+    capability term in the digital Skills line ("AI-enabled process automation (human oversight)"), never product
+    names in Skills (Claude, Claude Code, Hermes Agent: `hcb style` fails them). Keep it to these lines: it supports the role, it does not take it over. `bin/hcb engine run`
     fails (`hcb always_include`) if any of them is missing.
     **AI emphasis by role (the user, 2026-11-28, method.md §3c):** set `ai_emphasis: high|medium|low` (+
     `ai_emphasis_reason`) in targets.yaml from the ad. The floor is (a) + (b) in every CV; (c) and any AI mention in

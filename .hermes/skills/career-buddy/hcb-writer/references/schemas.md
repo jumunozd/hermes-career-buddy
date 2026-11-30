@@ -21,6 +21,7 @@ ai_emphasis: medium      # REQUIRED (2026-11-28, method.md §3c): high | medium 
 ai_emphasis_reason: "<one line quoting the ad>"
 employer: "Rio Tinto"     # REQUIRED (2026-11-29, Writer rule 13): who the work is for, as the ad names it; "undisclosed" if hidden
 agency: "Chandler Macleod"  # only when a recruitment agency posts the role; the Summary must name `employer`
+projects_position_reason: "<why no project helps this role>"   # only with projects after Experience at medium/high
 keywords:                # 15-25 rows, literal ad words; checked by keyword_check.py
   - keyword: "continuous improvement"
     weight: 3
@@ -80,7 +81,8 @@ competitive-selection warehousing working-under-pressure rapid-adaptation system
   "contact_line_1": "<location_line> (willing to relocate to <city>) | <phone> | <email>",
   "contact_line_2": "<working_rights or working_rights_display>  [| driver licence display if relevant]",
   "professional_summary": "<= 55 words; **keyword** highlights only for status cv",
-  "skills": [{"label": "Reporting", "terms": "Excel | Power BI | Progress reports"}],
+  "skills": [{"label": "Data & Digital Capabilities", "terms": "Data analysis | Excel | Power BI"}],   // capability groups, never AI products
+  "projects_position": "before_experience",   // when a project helps this role (method.md §3b)
   "experience": [
     {"title": "<title_on_documents>", "org": "<employer_display>", "dates": "<display_dates>",
      "context": "optional italic line, never self-diminishing",

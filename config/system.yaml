@@ -95,9 +95,12 @@ cv:                                       # style v3 (the user, 2026-11-25); che
   reductions_as_percentage: true          # "from A$300 to A$75" always with its % in the same sentence (the user, 2026-11-25)
   contact_line_2_from_facts: true         # contact line 2 = identity.contact_line_2_display exactly (only the 491 right to work)
   ai_emphasis_required: true              # 2026-11-28 (AP-41ff0590850fd9f53c4a532d): targets.yaml ai_emphasis high|medium|low;
-                                          #   low -> no AI in the Summary, no AI tools Skills group (floor stays: Hermes + AI credentials)
+                                          #   low -> no AI in the Summary, no AI term in Skills (floor stays: Hermes + AI credentials)
   never_ai_developer: true                # never "AI Engineer / AI Developer / software developer" as self-description
   summary_breadth_first: true             # 2026-11-28 (AP-3fde3dcb5320a81867abb7b1): Summary sentence 1 = breadth, no single
                                           #   employer or country; at most one number in the Summary
   summary_names_employer: true            # 2026-11-29 (Writer rule 13 restored): the Summary names targets.yaml `employer`
                                           #   (the client when `agency` recruits); `employer: undisclosed` skips
+  skills_no_products: true                # 2026-11-30: Skills name capabilities; Claude / Claude Code / Hermes Agent... fail
+  projects_first_when_relevant: true      # 2026-11-30: projects after Experience at medium/high need projects_position_reason
+  project_lines_from_facts: true          # 2026-11-30: project name / tag / line copied from evidence display fields
