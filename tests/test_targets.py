@@ -34,7 +34,7 @@ class Targets(unittest.TestCase):
 
     def test_queries_top12_first_and_e_selective(self):
         q = targets.queries()
-        self.assertEqual(q[0], "Continuous Improvement Officer")
+        self.assertEqual(q[0], "Business Analyst")   # priority order, the user 2026-11-30
         self.assertNotIn("Production Operator", q)
         self.assertIn("Production Operator", targets.queries(include_selective=True))
 

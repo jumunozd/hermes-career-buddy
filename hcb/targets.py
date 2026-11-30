@@ -106,7 +106,10 @@ def zone_status(location: str) -> dict:
 
 
 _GENERIC_TOKENS = {"officer", "assistant", "coordinator", "administrator", "support", "controller", "management",
-                   "manager", "work", "site", "administration", "admin", "junior", "senior", "graduate", "trainee", "lead", "and", "of"}
+                   "manager", "work", "site", "administration", "admin", "junior", "senior", "graduate", "trainee", "lead", "and", "of",
+                   # 2026-11-30 catalogue words that never identify a target on their own ("Specialist Geotechnical
+                   # Engineer", "Digital Electrical Engineer", bare "Document Controller")
+                   "specialist", "consultant", "digital", "transformation", "lean", "document"}
 
 
 _BARE_ENGINEER = {"engineer", "engineering", "engineers"}

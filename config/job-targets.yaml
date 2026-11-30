@@ -12,7 +12,8 @@ groups:
     mode: always
     category_hint: principal
     families:
-      business_process: [Business Process Analyst, Process Analyst, Business Improvement Analyst, Business Systems Analyst, Organisation and Methods Analyst]
+      business_process: [Business Analyst, Business Process Analyst, Process Analyst, Business Improvement Analyst, Business Systems Analyst, Organisation and Methods Analyst]   # Business Analyst: the user 2026-11-30 (Rio Tinto 'Business Analyst Specialist' matched nothing)
+      automation_consulting: [Process Automation Analyst, Business Process Automation Analyst, Digital Transformation Analyst, Process Improvement Specialist, Business Improvement Specialist, Continuous Improvement Specialist, Business Improvement Consultant, Process Improvement Consultant, Lean Consultant]   # the user 2026-11-30: priority 1, Process Improvement (very high)
       continuous_improvement: [Continuous Improvement Analyst, Continuous Improvement Officer, Continuous Improvement Coordinator, Process Improvement Analyst, Process Improvement Officer, Operational Excellence Analyst]
       operations: [Operations Analyst, Operational Performance Analyst, Operations Improvement Analyst, Business Operations Analyst, Operations Improvement Coordinator]
       asset_management: [Asset Management Analyst, Asset Management Officer, Asset Performance Analyst, Asset Planning Officer, Asset Management Coordinator]
@@ -20,7 +21,7 @@ groups:
     mode: always
     category_hint: principal
     families:
-      engineering: [Industrial Engineer, Junior Industrial Engineer, Graduate Industrial Engineer, Graduate Engineer, Trainee Engineer, Operations Engineer, Graduate Operations Engineer, Process Engineer, Production Engineer, Plant Engineer, Manufacturing Engineer, Project Engineer, Quality Engineer, Reliability Engineer]
+      engineering: [Industrial Engineer, Junior Industrial Engineer, Graduate Industrial Engineer, Graduate Engineer, Trainee Engineer, Operations Engineer, Graduate Operations Engineer, Process Engineer, Production Engineer, Plant Engineer, Manufacturing Engineer, Project Engineer, Junior Project Engineer, Site Project Engineer, Quality Engineer, Reliability Engineer]   # junior / site Project Engineer: the user 2026-11-30, priority 3 (moderate-high), the realistic doors
     rules:
       - "Check specialty requirements for Plant, Project and Reliability Engineer (mechanical, electrical, plant process)."
       - "Graduate programmes: degree completed 2019; flag/exclude only those requiring a recent graduation date."
@@ -34,13 +35,14 @@ groups:
       maintenance: [Maintenance Planner, Maintenance Scheduler, Work Management Planner, Maintenance Coordinator]
       assets: [Asset Planner, Asset Coordinator, Asset Planning Officer]
       projects: [Project Coordinator, Project Officer, Project Support Officer, Project Administrator, PMO Analyst]
+      project_controls: [Project Controls Officer, Project Controls Analyst, Project Controls Coordinator, Cost Controller, Cost Analyst, Project Planner, Project Scheduler]   # the user 2026-11-30: priority 2, Engineering Project Support (high)
       supply_chain: [Supply Chain Analyst, Supply Chain Coordinator, Inventory Planner, Procurement Officer, Logistics Coordinator]
       quality: [Quality Coordinator, Quality Assurance Officer, Quality Systems Officer]
   D:   # professional entry / technical support: entry doors
     mode: always
     category_hint: depends_on_bridge
     families:
-      engineering_support: [Engineering Assistant, Engineering Support Officer, Engineering Coordinator]
+      engineering_support: [Engineering Assistant, Engineering Support Officer, Engineering Coordinator, Engineering Document Controller, Project Document Controller]   # document control only on engineering / project work (2026-11-30); bare 'Document Controller' is not a target
       technical_support: [Technical Officer, Technical Support Officer, Technical Administrator]
       operations: [Operations Support Officer, Operations Officer, Operations Assistant]
       assets: [Asset Support Officer, Asset Data Officer, Asset Administration Officer]
@@ -62,9 +64,12 @@ groups:
       - "Identifiable training, mobility or progression routes (a possibility, never assumed)."
       - "Viable Tasmanian working conditions."
 
-top12_initial_queries: [Continuous Improvement Officer, Operations Coordinator, Production Planner, Maintenance Planner,
-  Asset Management Officer, Project Coordinator, Engineering Support Officer, Business Improvement Officer,
-  Business Process Analyst, Operations Analyst, Graduate Industrial Engineer, Asset Management Analyst]
+top12_initial_queries: [Business Analyst, Process Improvement Analyst, Continuous Improvement Officer, Business Process Analyst,
+  Business Improvement Officer, Project Controls Officer, Project Coordinator, Project Engineer, Graduate Industrial Engineer,
+  Operations Analyst, Maintenance Planner, Asset Management Officer]
+  # the user 2026-11-30: order = Process Improvement, Engineering Project Support, Project Engineer. Dropped from the
+  # starter list (still searched with every A-D title): Operations Coordinator, Production Planner, Engineering Support
+  # Officer, Asset Management Analyst.
 
 seniority_words: [junior, graduate, trainee, senior, lead, principal, assistant, entry, level, i, ii, iii]
 
