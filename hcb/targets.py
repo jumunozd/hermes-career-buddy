@@ -109,7 +109,7 @@ _GENERIC_TOKENS = {"officer", "assistant", "coordinator", "administrator", "supp
                    "manager", "work", "site", "administration", "admin", "junior", "senior", "graduate", "trainee", "lead", "and", "of",
                    # 2026-11-30 catalogue words that never identify a target on their own ("Specialist Geotechnical
                    # Engineer", "Digital Electrical Engineer", bare "Document Controller")
-                   "specialist", "consultant", "digital", "transformation", "lean", "document"}
+                   "specialist", "consultant", "digital", "transformation", "lean", "document", "reporting", "information"}
 
 
 _BARE_ENGINEER = {"engineer", "engineering", "engineers"}

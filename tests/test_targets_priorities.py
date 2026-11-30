@@ -47,5 +47,23 @@ class Priorities(unittest.TestCase):
             self.assertIsNotNone(self.group(t), t)
 
 
+class CrossIndustryTitles(unittest.TestCase):
+    """The user, 2026-11-30 (small version of the Job Hunter strategy text): titles valid in every industry."""
+
+    def test_new_titles_match(self):
+        for t, g in (("Continuous Improvement Engineer", "A"), ("Business Systems Officer", "A"),
+                     ("Business Transformation Analyst", "A"), ("Digital Transformation Officer", "A"),
+                     ("Engineering Project Support Officer", "C"), ("Business Performance Analyst", "A"),
+                     ("Operational Reporting Analyst", "A"), ("Asset Information Officer", "A")):
+            self.assertEqual(targets.match_title(t)["group"], g, t)
+
+    def test_bare_performance_analyst_is_not_a_target(self):
+        self.assertIsNone(targets.match_title("Sports Performance Analyst")["group"])
+
+    def test_other_disciplines_still_dropped(self):
+        for t in ("Structural Reporting Engineer", "Civil Transformation Engineer", "Electrical Information Engineer"):
+            self.assertFalse(targets.triage(t, "Hobart TAS")["read_detail"], t)
+
+
 if __name__ == "__main__":
     unittest.main()

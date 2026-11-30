@@ -121,6 +121,23 @@ Set in targets.yaml `ai_emphasis` and `ai_emphasis_reason` (one line quoting the
   and the AI credentials. No AI in the Summary, no AI term anywhere in Skills (`hcb style` fails it).
 The level changes prominence, never facts or the always_include floor.
 
+## 3d. What to lead with, by industry (the user, 2026-11-30)
+Same identity everywhere (Industrial Engineer; AI an enabler; operational improvement the outcome), different
+emphasis. Use the employer's sector (`config/employers.yaml` `sector`, or the ad) to choose which evidence leads the
+Summary's second sentence, the first Skills line, the projects placed first and the letter's arguments. The ad's
+requirements always win over this table; it never changes facts, the score or `ai_emphasis` rules.
+
+| Sector | Lead with |
+|---|---|
+| mining, manufacturing, construction materials | process improvement, engineering project support, project engineering, site safety discipline |
+| energy_utilities, renewables | operational improvement, asset management and data, project delivery |
+| government, councils | business analysis, business improvement, project support, stakeholder communication |
+| corporate services, finance, healthcare and large organisations | business process analysis, business systems, reporting people can act on |
+| consultancy, automation | operational transformation, AI-enabled process automation (human oversight), problem-first projects |
+| food_manufacturing, food_aquaculture | process improvement, production and operations support, quality and documentation |
+| logistics | operations and supply chain analysis, costing, process improvement |
+| infrastructure, civil_construction, construction | project support and controls, coordination, documentation, asset information |
+
 ## 4a. Style v3 (the user, 2026-11-25, after comparing with his Engineer 2026 CV): overrides 4 where they differ
 - Fill two pages: `bullet_budget: 14` in targets.yaml (fit.py v2 default); the page break is placed by fit.py
   automatically (do not set `page_break_before`). Never pad: more evidence units, not longer bullets.

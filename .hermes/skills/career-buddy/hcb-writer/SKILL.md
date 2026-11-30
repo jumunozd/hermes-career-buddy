@@ -1,7 +1,7 @@
 ---
 name: hcb-writer
 description: Career Buddy Writer: tailored CV and cover letter
-version: 1.17.0
+version: 1.18.0
 metadata:
   hermes:
     tags: [career, cv, cover-letter, writing]
@@ -57,7 +57,7 @@ Never for a user conversation, never to send anything.
     role's vocabulary with the Industrial Engineering background in the Summary's first sentence), 14
     bullets, thematic headings and context lines from facts, numbers with their base, contact line 2 from
     identity. `hcb style` in `bin/hcb engine run` fails the CV if the title, background or contact line is off.
-16. **Positioning (the user, 2026-11-26): `identity.positioning_principle`.** The user is an Industrial Engineer
+16. **Positioning (the user, 2026-11-26): `identity.positioning_principle`.** What to lead with per industry: method.md §3d (2026-11-30). The user is an Industrial Engineer
     empowered by AI, not an AI Developer (never "AI Developer/Engineer"). Title, Summary and experience lead with industrial engineering or
     the role's vocabulary; AI is a supporting line that shows business impact, operational efficiency and
     human-centred innovation, never technical complexity (no models, frameworks, prompts or coding talk).
