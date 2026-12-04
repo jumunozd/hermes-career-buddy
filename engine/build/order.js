@@ -26,7 +26,20 @@ function loadRoles() {
 }
 
 function orderExperience(C) {
-  const { blocks, byTitle } = loadRoles();
+  const loaded = loadRoles();
+  const byTitle = loaded.byTitle;
+  let blocks = loaded.blocks;
+  // P-17 (the user, 2026-12-04): Australia first only when the Australian evidence carries the ad. content.json
+  // may set `experience_block_order` (same blocks, another order) with `experience_block_order_reason`.
+  const over = C.experience_block_order;
+  if (over) {
+    const same = Array.isArray(over) && over.length === blocks.length && blocks.every((b) => over.includes(b));
+    if (!same || !String(C.experience_block_order_reason || "").trim()) {
+      console.error(`ERROR: experience_block_order debe listar los bloques ${blocks.join(", ")} y llevar experience_block_order_reason.`);
+      process.exit(1);
+    }
+    blocks = over;
+  }
   const rank = new Map(blocks.map((b, i) => [b, i]));
 
   const unknown = [];
