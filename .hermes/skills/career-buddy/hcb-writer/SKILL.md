@@ -1,7 +1,7 @@
 ---
 name: hcb-writer
 description: Career Buddy Writer: tailored CV and cover letter
-version: 1.18.0
+version: 1.19.0
 metadata:
   hermes:
     tags: [career, cv, cover-letter, writing]
@@ -92,6 +92,14 @@ Never for a user conversation, never to send anything.
 6. **Pasada 1 in that folder:** write `targets.yaml` per `schemas.md` (ad requirements -> capability
    tags carried by units in `facts-digest.md`; `keywords` with `status`, `evidence`, `synonym_of`; method.md §1-2),
    then `bin/hcb engine select --folder <folder>` -> `evidence-log.md` + `selection.json`.
+   **P-17 (the user, 2026-12-04).** Weight from the ad: any term the ad uses 2+ times, or that a screening
+   question asks about, is weight 3 (`hcb engine run` fails WEIGHT otherwise). A weight-3 keyword goes LITERAL
+   in the CV or the letter (`cv`/`letter`) or is `gap`/`excluded` with a reason; `demonstrated` is only for
+   weights 1-2 and soft skills (fails CENTRAL). When a weight-3 keyword is backed only by `synonym_of`, or a
+   recent job title normally implies an ad duty the facts do not hold (method.md §1.9), write a
+   missing-fact request with `keyword` and `question_type: yes_no`: one yes/no question quoting the nearest
+   fact ("Was the procedure you wrote at <role> an SOP?"). The brief lists these under `ask`. Never write the
+   unconfirmed wording into a document.
 7. **Draft `content.json`** per `schemas.md` from the IN units of `selection.json` only, following
    method.md §3-6 (Chile first, sales thesis, 7-second budgets, letter layers). Every bullet cites its
    evidence ids; titles/orgs/dates/contact copied from `facts-digest.md`. CV bullets stay concise and factual.

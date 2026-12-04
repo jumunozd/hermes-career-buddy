@@ -8,6 +8,8 @@ literally from `facts-digest.md`; never retype them from memory.
 ```yaml
 application: "<Employer>, <Role> (<Location>)"
 capabilities:            # ad requirements -> capability tags (vocabulary below), weight 3 central, 2 duty, 1 support
+# keywords: weight 3 = central (title, criteria, or used 2+ times / in a screening question: P-17 WEIGHT);
+#           a weight-3 keyword is cv/letter or gap/excluded, never demonstrated unless a soft skill (P-17 CENTRAL)
   process-improvement: 3
   excel: 3
 prefer:                  # force an OUT unit in, with reason (also used to break EMPATE)

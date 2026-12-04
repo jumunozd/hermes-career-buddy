@@ -1,7 +1,7 @@
 ---
 name: hcb-project-manager
 description: Career Buddy PM: commands, delegation, approvals, reports
-version: 1.10.0
+version: 1.11.0
 metadata:
   hermes:
     tags: [career, orchestration, approvals]
@@ -83,6 +83,12 @@ Per selected opportunity, independently (one failure never blocks the others):
 1. Job Hunter `verify_vigencia` -> `vigente | cerrada | incierta`, snapshot, `documents_required`.
    `cerrada` -> stop and report; `incierta` -> report and ask.
 2. Writer `draft` (round 1 input) -> published version vN with Draft Result.
+   **P-17 questions first (the user, 2026-12-04).** If the Draft Result has `missing_fact_requests` with
+   `question_type: yes_no` (central words of the ad backed only weakly, or duties a recent job title implies),
+   send them to the user in ONE message before the Recruiter round: at most 5, most important first, each a
+   yes/no question quoting the fact it would extend. Confirmed answers become facts only through Claude Code
+   (evidence.yaml + repin with the user's approval); then the Writer revises. No answer within the deadline ->
+   continue with the package as it is and say which questions are open.
 3. Recruiter `review` round 1 (strict). Before dispatching, build its single input:
    `bin/hcb review-brief --folder <vN> --ad <ad file> --round N` (rounds 2-3 add `--previous <vN-1>
    --previous-review <previous review json>`) and pass ONLY the brief path in the payload, not the

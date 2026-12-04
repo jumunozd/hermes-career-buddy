@@ -40,6 +40,13 @@ Fallos (bloquean la entrega):
     REASON    gap o excluded sin motivo
     SCHEMA    falta el bloque keywords, o un estado desconocido
     HIGHLIGHT texto en **negrita** en una vineta o el Summary que no es una keyword `cv`
+    CENTRAL   (P-17) keyword de peso 3 en `demonstrated`: va literal en CV o carta, o es `gap`/`excluded`
+              con motivo. `demonstrated` queda para pesos 1-2 y habilidades blandas (SOFT_SKILLS)
+    WEIGHT    (P-17) el aviso guardado repite el termino 2+ veces o lo pregunta en screening y
+              targets.yaml le da peso menor que 3
+Avisos:
+    ASK       (P-17) keyword de peso 3 respaldada solo por `synonym_of` sin una pregunta al usuario en
+              missing-fact-requests.json (campo `keyword` o el termino en `claim_needed`)
 Escribe out/<carpeta>/keyword-log.md con el estado de cada keyword.
 """
 import json
@@ -55,6 +62,99 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from candidate import FACTS, NAME, NAME_NEVER, CV_STEM  # noqa: E402  private/ facts (see candidate.py)
+
+# P-17 (the user, 2026-12-04): central words of the ad reach the documents, or the user is asked.
+SOFT_SKILLS = ("communication", "teamwork", "team player", "initiative", "attitude", "proactive", "organisational",
+               "organizational", "time management", "problem solving", "problem-solving", "adaptab", "attention to detail",
+               "work ethic", "interpersonal", "self-motivated", "motivated", "flexib", "reliab", "positive", "bubbly",
+               "willingness to learn", "independently", "resilien", "integrity", "enthusias", "prioritis", "prioritiz")
+
+
+def p17_flags():
+    """config/system.yaml `keywords:` switches (rollback without code): central_literal, weight_from_ad,
+    ask_weak_cover. Missing file or key -> on."""
+    try:
+        cfg = yaml.safe_load((ROOT.parent / "config" / "system.yaml").read_text(encoding="utf-8")) or {}
+    except OSError:
+        cfg = {}
+    k = cfg.get("keywords") or {}
+    return {f: bool(k.get(f, True)) for f in ("central_literal", "weight_from_ad", "ask_weak_cover")}
+
+
+def is_soft(kw):
+    n = norm(kw)
+    return any(norm(s) in n for s in SOFT_SKILLS)
+
+
+def count_in(term, text):
+    return len(re.findall(r"(?<![a-z0-9])" + re.escape(norm(term)), norm(text)))
+
+
+def ad_sources(folder):
+    """(ad text, screening questions) for a version folder <private>/applications/<opp>/<prep>/<vN>.
+    The ad: targets.yaml `ad_source`, else <vN>/ad.txt, else state/ads/<opp>.txt or offer-<opp>.txt."""
+    priv = FACTS.parent
+    opp = folder.parent.parent.name if folder.parent.parent != folder.parent else folder.name
+    cands = []
+    try:
+        T = yaml.safe_load((folder / "targets.yaml").read_text(encoding="utf-8")) or {}
+        if T.get("ad_source"):
+            src = Path(str(T["ad_source"]))
+            cands.append(src if src.is_absolute() else priv / src)
+    except OSError:
+        pass
+    cands += [folder / "ad.txt", priv / "state" / "ads" / f"{opp}.txt", priv / "state" / "ads" / f"offer-{opp}.txt"]
+    ad = next((c.read_text(encoding="utf-8", errors="replace") for c in cands if c.is_file()), "")
+    qs = []
+    sp = folder / "screening-responses.json"
+    if sp.exists():
+        try:
+            qs = [a.get("question", "") for a in json.loads(sp.read_text(encoding="utf-8")).get("answers", [])]
+        except (ValueError, AttributeError):
+            qs = []
+    return ad, qs
+
+
+def asked_keywords(folder):
+    mp = folder / "missing-fact-requests.json"
+    if not mp.exists():
+        return []
+    try:
+        d = json.loads(mp.read_text(encoding="utf-8"))
+    except ValueError:
+        return []
+    reqs = d if isinstance(d, list) else d.get("requests", [])
+    return [" ".join(str(r.get(f, "")) for f in ("keyword", "claim_needed")) for r in reqs if isinstance(r, dict)]
+
+
+def p17_check(keywords, cv, letter, facts, ad="", questions=(), asked=(), flags=None):
+    """P-17 checks. Returns (fails, warns)."""
+    flags = flags or {"central_literal": True, "weight_from_ad": True, "ask_weak_cover": True}
+    fails, warns = [], []
+    for k in keywords or []:
+        kw, st, w = k.get("keyword", ""), k.get("status"), k.get("weight", 1)
+        forms = k.get("match") or [kw]
+        if flags["weight_from_ad"] and (ad or questions):
+            n = max(count_in(f, ad) for f in forms) if ad else 0
+            in_q = any(appears(f, q) for f in forms for q in questions)
+            if (n >= 2 or in_q) and (w or 1) < 3:
+                why = f"{n} veces en el aviso" + (" y en una pregunta de screening" if in_q else "")
+                fails.append(("WEIGHT", f"'{kw}': {why}; es criterio central, peso 3 (targets.yaml dice {w})."))
+                w = 3
+        if (w or 1) < 3:
+            continue
+        if flags["central_literal"] and st == "demonstrated" and not is_soft(kw):
+            fails.append(("CENTRAL", f"'{kw}' es central (peso 3) y no va en el CV ni en la carta: ponla literal "
+                                     f"(`cv`/`letter`) con un hecho, o `gap` con motivo. Si el respaldo es debil, "
+                                     f"pregunta al usuario (missing-fact request)."))
+        if flags["ask_weak_cover"] and st in ("cv", "letter", "demonstrated") and k.get("synonym_of"):
+            ids = k.get("evidence") or []
+            known = [facts[i]["text"] for i in ids if i in facts]
+            literal = any(appears(f, t) for f in forms for t in known)
+            if not literal and not any(appears(f, a) for f in forms for a in asked) and not is_soft(kw):
+                warns.append(f"ASK: '{kw}' (peso 3) solo se respalda por sinonimo ('{k.get('synonym_of')[:60]}'); "
+                             f"agrega una pregunta si/no al usuario en missing-fact-requests.json (campo `keyword`).")
+    return fails, warns
 STATES = {"cv", "letter", "demonstrated", "gap", "excluded"}
 NEEDS_EVIDENCE = {"cv", "letter", "demonstrated"}
 MIN_KEYWORDS = 15
@@ -194,7 +294,18 @@ def check_folder(folder):
         bolds = [m for t in texts for m in re.findall(r"\*\*(.+?)\*\*", t)]
     facts, banned = load_facts()
     fails, warns, rows = check(T.get("keywords"), cv, letter, facts, sel, banned, bolds)
+    ad, qs = ad_sources(folder)
+    flags = p17_flags()
+    if flags["weight_from_ad"] and not ad and not qs:
+        warns.append("P-17: no hay aviso guardado (state/ads/<opp>.txt, ad.txt o `ad_source`): peso no verificado.")
+    f17, w17 = p17_check(T.get("keywords"), cv, letter, facts, ad, qs, asked_keywords(folder), flags)
+    fails += f17
+    warns += w17
     write_log(folder, T.get("application", folder.name), rows, fails)
+    asks = [w for w in warns if w.startswith("ASK")]
+    if asks:
+        with (folder / "keyword-log.md").open("a", encoding="utf-8") as fh:
+            fh.write("\n## Preguntas al usuario (P-17)\n\n" + "\n".join(f"- {a}" for a in asks) + "\n")
     for w in warns:
         print(f"[WARN KEYWORDS] {w}")
     for code, msg in fails:
@@ -252,6 +363,28 @@ def selftest():
         hit = any(c == code for c, _ in f)
         print(f"  {'OK ' if hit else 'MAL'} {code:<9} plantado -> detectado: {[c for c, _ in f]}")
         good &= hit
+    # P-17
+    f17, _ = p17_check([{"keyword": "SOP", "weight": 3, "status": "demonstrated", "evidence": ["log"],
+                         "synonym_of": "traceability log"}], cv, letter, facts)
+    hit = [c for c, _ in f17] == ["CENTRAL"]
+    print(f"  {'OK ' if hit else 'MAL'} CENTRAL   plantado (peso 3 demonstrated) -> detectado: {[c for c, _ in f17]}")
+    good &= hit
+    f17, _ = p17_check([{"keyword": "communication", "weight": 3, "status": "demonstrated", "evidence": ["log"]}],
+                       cv, letter, facts)
+    print(f"  {'OK ' if not f17 else 'MAL'} CENTRAL   blanda permitida -> {[c for c, _ in f17] or 'sin fallos'}")
+    good &= not f17
+    f17, _ = p17_check([{"keyword": "SOP", "weight": 1, "status": "gap", "reason": "x"}], cv, letter, facts,
+                       ad="Follow SOP. Audit SOP's weekly.")
+    hit = [c for c, _ in f17] == ["WEIGHT"]
+    print(f"  {'OK ' if hit else 'MAL'} WEIGHT    plantado (repetido, peso 1) -> detectado: {[c for c, _ in f17]}")
+    good &= hit
+    _, w17 = p17_check([ok_kw[0]], cv, letter, facts)
+    hit = any(w.startswith("ASK") for w in w17)
+    print(f"  {'OK ' if hit else 'MAL'} ASK       plantado (sinonimo sin pregunta) -> {bool(hit)}")
+    good &= hit
+    _, w17 = p17_check([ok_kw[0]], cv, letter, facts, asked=["KPIs: did you track KPIs?"])
+    print(f"  {'OK ' if not w17 else 'MAL'} ASK       con pregunta -> {w17 or 'sin avisos'}")
+    good &= not w17
     return good
 
 

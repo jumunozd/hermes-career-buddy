@@ -457,6 +457,11 @@ def brief(result: dict) -> dict:
             lines = [l.strip() for l in text.splitlines() if "FAIL" in l or "ERROR" in l or l.strip().startswith("-")]
             out["fix"].append({"step": s["cmd"].split("/")[-1][:60],
                                "lines": (lines or [l for l in text.splitlines() if l.strip()][-3:])[:6]})
+        # P-17: weakly backed central keywords become yes/no questions for the user (warning, never a failure)
+        asks = [l.split("ASK:", 1)[1].strip() for l in text.splitlines() if "ASK:" in l]
+        if asks:
+            out.setdefault("ask", [])
+            out["ask"] += [a for a in asks if a not in out["ask"]][:5]
     return out
 
 

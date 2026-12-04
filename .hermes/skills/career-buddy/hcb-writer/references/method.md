@@ -56,6 +56,15 @@ Facts are NOT here: they are in `facts-digest.md` (generated). Never write a fac
    d. Gaps: criterion with no evidence anywhere = gap (keyword status `gap`, internal only); in the letter it
       becomes at most one learning sentence, §5 "Missing requirements"; never a list.
 7. Professional Title branch (§3) and why. 8. All questions for the user together, in one message (to the PM).
+9. **Central words and role-implied duties (P-17, the user 2026-12-04).** Count the ad: a term used 2+ times or
+   asked in a screening question is weight 3, and a weight-3 keyword must be literal in the CV or the letter,
+   or a `gap` with reason. Then, for each recent role, list the duties its title normally implies that the ad
+   wants (supervisor -> customer service, complaints, rosters; coordinator -> scheduling, records; store
+   manager -> stock, suppliers, cash; site worker -> procedures, safety). If the facts hold none of them, ask
+   the user (missing-fact request, `question_type: yes_no`, at most 5 per package, most central first). A weak
+   synonym never stands in for a central word: "validating demand with customers" is not customer service.
+   Case: Assemble Anything v2 (SOP x3, customer service in requirements and screening) passed every check with
+   neither word in the CV; one minute of questions gave the facts.
 
 Ad vs Position Description: the ad is the main grid; the PD gives literal vocabulary and "Challenges"
 for the letter's role-understanding paragraph. Record the PD date; if older and different, assess

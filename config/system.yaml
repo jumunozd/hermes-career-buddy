@@ -104,3 +104,8 @@ cv:                                       # style v3 (the user, 2026-11-25); che
   skills_no_products: true                # 2026-11-30: Skills name capabilities; Claude / Claude Code / Hermes Agent... fail
   projects_first_when_relevant: true      # 2026-11-30: projects after Experience at medium/high need projects_position_reason
   project_lines_from_facts: true          # 2026-11-30: project name / tag / line copied from evidence display fields
+
+keywords:                                  # P-17 (the user, 2026-12-04), checked by engine/build/keyword_check.py
+  central_literal: true                    # weight-3 keyword: literal in CV/letter, or gap/excluded with reason (fail CENTRAL)
+  weight_from_ad: true                     # term used 2+ times in the saved ad, or in a screening question -> weight 3 (fail WEIGHT)
+  ask_weak_cover: true                     # weight-3 keyword backed only by synonym_of -> yes/no question for the user (warn ASK)

@@ -13,7 +13,7 @@ requirements_coverage: [{req_ref, kind, status: addressed|gap_no_evidence|not_ap
 claim_evidence_map: [Claim Entry]
 company_research_level: complete | limited | none_available
 company_sources: [{source, url_or_id, accessed_at, used_for, type: fact|inference}]
-missing_fact_requests: [{request_id, package_ref, req_ref, claim_needed (es), why_needed, document_section, current_handling: omitted|adjacent_evidence_used|placeholder_visible, deadline, resolution_path: add_to_jae}]
+missing_fact_requests: [{request_id, package_ref, req_ref, claim_needed (es), why_needed, document_section, current_handling: omitted|adjacent_evidence_used|placeholder_visible, deadline, resolution_path: add_to_jae, keyword (P-17, the ad term), question_type: yes_no|open (P-17: yes_no for weak cover and role-implied duties)}]
 feedback_applied: [{feedback_id, status: applied|partially_applied|not_applied, reason}]
 change_summary: string          # Spanish, <= 6 lines
 validation:
